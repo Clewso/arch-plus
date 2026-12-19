@@ -52,6 +52,7 @@ function filterProjects(category) {
   });
 }
 
+// Add click event listeners to filter buttons
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
 
@@ -63,4 +64,42 @@ filterButtons.forEach((button) => {
 
     filterProjects(button.dataset.filter);
   });
+});
+
+// Project modal elements
+const projectButtons = document.querySelectorAll(".project-open");
+const projectModal = document.querySelector("#project-modal");
+const modalTitle = document.querySelector("#modal-title");
+const modalCategory = document.querySelector("#modal-category");
+const modalDescription = document.querySelector("#modal-description");
+const modalImage = document.querySelector("#modal-image");
+const modalClose = document.querySelector("#modal-close");
+
+// Open and populate the project modal
+function openProjectModal(project) {
+  modalTitle.textContent = project.name;
+  modalCategory.textContent = project.location;
+  modalDescription.textContent = project.description;
+  modalImage.src = project.images[0];
+  modalImage.alt = project.name;
+
+  projectModal.showModal();
+}
+
+// Project button event listeners
+projectButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const projectId = Number(button.dataset.projectId);
+
+    const selectedProject = projects.find((project) => {
+      return project.id === projectId;
+    });
+
+    openProjectModal(selectedProject);
+  });
+});
+
+// Close the project modal
+modalClose.addEventListener("click", () => {
+  projectModal.close();
 });

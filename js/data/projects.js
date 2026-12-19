@@ -1,4 +1,12 @@
 
+/*
+ * ARCH+ Design Studio
+ * JavaScript for interactive features
+Author: [Cleuso B. Gomes]
+Class: [CSA 229]
+Teacher: [Katherine Nolin, Ed.D., MCSE]
+Date: [12/19/2026]
+ */
 // Define an array of project objects with their respective details and images
 export const projects = [
   {

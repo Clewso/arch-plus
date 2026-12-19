@@ -77,11 +77,14 @@ const modalClose = document.querySelector("#modal-close");
 
 // Open and populate the project modal
 function openProjectModal(project) {
+  currentProject = project;
+  currentImageIndex = 0;
+
   modalTitle.textContent = project.name;
   modalCategory.textContent = project.location;
   modalDescription.textContent = project.description;
-  modalImage.src = project.images[0];
-  modalImage.alt = project.name;
+
+  updateSlide();
 
   projectModal.showModal();
 }
@@ -122,19 +125,6 @@ function updateSlide() {
     `${currentImageIndex + 1} / ${currentProject.images.length}`;
 }
 
-// Event listeners for image navigation buttons
-function openProjectModal(project) {
-  currentProject = project;
-  currentImageIndex = 0;
-
-  modalTitle.textContent = project.name;
-  modalCategory.textContent = project.location;
-  modalDescription.textContent = project.description;
-
-  updateSlide();
-
-  projectModal.showModal();
-}
 
 // Previous image button click event
 nextImage.addEventListener("click", () => {

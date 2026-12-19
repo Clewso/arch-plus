@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ARCH+ | Design Studio</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home"
+        ><img src="assets/logos/logo.png" alt="ARCH+" width="250" height="48"
+      /></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a
+        ><a href="#services">Services</a><a href="#projects">Projects</a
+        ><a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="hero">
+        <div>
+          <span class="eyebrow">DESIGN STUDIO / MASSACHUSETTS</span>
+          <h1>Thoughtful design.<br />Better spaces.</h1>
+          <p>
+            Residential design, additions, renovations and construction
+            documentation.
+          </p>
+          <a class="button" href="#projects">Explore our work</a>
+        </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </section>
+      <section id="about" class="section intro">
+        <div>
+          <span class="eyebrow">01 / ABOUT</span>
+          <h2>Design with purpose.</h2>
+        </div>
+        <p>
+          At ARCH+, we believe great design begins with understanding how people
+          live, work, and interact with their surroundings. Our approach
+          combines creativity, functionality, and technical precision to
+          transform ideas into thoughtful architectural solutions. From new
+          residential designs to additions and renovations, we create spaces
+          that reflect each client's vision, maximize the potential of each
+          property, and balance aesthetics with practical needs.
+        </p>
+      </section>
+      <section id="services" class="section">
+        <span class="eyebrow">02 / SERVICES</span>
+        <h2>What we do</h2>
+
+        <div class="services">
+          <article>
+            <img
+              src="assets/images/services/residential.webp"
+              alt="Residential architectural design"
+              loading="lazy"
+            />
+            <div class="service-info">
+              <span>01</span>
+              <h3>Residential design</h3>
+              <p>Space planning and design for residential projects.</p>
+            </div>
+          </article>
+
+          <article>
+            <img
+              src="assets/images/services/renovation.webp"
+              alt="Residential addition and renovation"
+              loading="lazy"
+            />
+            <div class="service-info">
+              <span>02</span>
+              <h3>Additions &amp; renovations</h3>
+              <p>Design solutions for existing buildings and new spaces.</p>
+            </div>
+          </article>
+
+          <article>
+            <img
+              src="assets/images/services/documents.webp"
+              alt="Architectural construction drawings"
+              loading="lazy"
+            />
+            <div class="service-info">
+              <span>03</span>
+              <h3>Construction documents</h3>
+              <p>Detailed drawings to communicate design intent.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="projects" class="section">
+        <span class="eyebrow">03 / PORTFOLIO</span>
+        <h2>PROJECTS</h2>
+        <div class="filters">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="residential">Residential</button>
+          <button data-filter="adu">ADU</button>
+          <button data-filter="addition">Additions</button>
+          <button data-filter="multifamily">Multifamily</button>
+        </div>
+
+        <div id="project-gallery" class="gallery"></div>
+
+        <p class="note">
+          Architectural design presentations supplied by ARCH+.
+        </p>
+      </section>
+      <section id="contact" class="section contact">
+        <div>
+          <span class="eyebrow">04 / CONTACT</span>
+          <h2>Start a conversation.</h2>
+          <p>Tell us about your project.</p>
+          <a href="mailto:plusarch.zh@gmail.com">plusarch.zh@gmail.com</a>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label
+            ><input
+              id="name"
+              name="name"
+              required
+              aria-describedby="name-error"
+            /><small class="error" id="name-error"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label
+            ><input
+              type="email"
+              id="email"
+              name="email"
+              required
+              aria-describedby="email-error"
+            /><small class="error" id="email-error"></small>
+          </div>
+          <div class="field">
+            <label for="service">Project type</label
+            ><select
+              id="service"
+              name="service"
+              required
+              aria-describedby="service-error"
+            >
+              <option value="">Select a service</option>
+              <option value="residential">Residential design</option>
+              <option value="adu">Accessory dwelling unit (ADU)</option>
+              <option value="addition">Addition</option>
+              <option value="renovation">Renovation</option></select
+            ><small class="error" id="service-error"></small>
+          </div>
+          <div class="field">
+            <label for="message">Project description</label
+            ><textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              aria-describedby="message-error"
+            ></textarea
+            ><small class="error" id="message-error"></small>
+          </div>
+          <button class="button" type="submit">Submit inquiry</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <span>Design studio / Massachusetts</span><span>© 2026 ARCH+</span>
+    </footer>
+    <dialog id="project-modal" aria-labelledby="modal-title">
+      <div class="modal-inner">
+        <button
+          type="button"
+          id="modal-close"
+          class="modal-close"
+          aria-label="Close project"
+        >
+          ×
+        </button>
+
+        <div class="modal-content">
+          <span id="modal-category" class="eyebrow"></span>
+          <h2 id="modal-title"></h2>
+          <p id="modal-description"></p>
+        </div>
+
+        <!-- Dynamic project images -->
+        <div class="modal-slider">
+          <button
+            id="prev-image"
+            class="slider-button prev"
+            type="button"
+            aria-label="Previous image"
+          >
+            ❮
+          </button>
+
+          <img id="modal-image" alt="" />
+
+          <button
+            id="next-image"
+            class="slider-button next"
+            type="button"
+            aria-label="Next image"
+          >
+            ❯
+          </button>
+        </div>
+
+        <div id="image-counter"></div>
+      </div>
+    </dialog>
+  </body>
+</html>

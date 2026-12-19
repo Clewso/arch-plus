@@ -147,3 +147,81 @@ prevImage.addEventListener("click", () => {
 
   updateSlide();
 });
+
+// Contact Form Validation
+
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const serviceInput = document.querySelector("#service");
+const messageInput = document.querySelector("#message");
+const formStatus = document.querySelector("#form-status");
+
+// Function to validate the contact form
+function showError(input, message) {
+  const error = document.querySelector(`#${input.id}-error`);
+
+  error.textContent = message;
+  input.classList.add("invalid");
+}
+
+// Function to clear error messages
+function clearError(input) {
+  const error = document.querySelector(`#${input.id}-error`);
+
+  error.textContent = "";
+  input.classList.remove("invalid");
+}
+
+// Validate form inputs
+function validateForm() {
+  let isValid = true;
+
+  // Clear previous errors
+  clearError(nameInput);
+  clearError(emailInput);
+  clearError(serviceInput);
+  clearError(messageInput);
+
+  // Validate name
+  if (nameInput.value.trim().length < 2) {
+    showError(nameInput, "Enter a valid name.");
+    isValid = false;
+  }
+
+  // Validate email
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailPattern.test(emailInput.value.trim())) {
+    showError(emailInput, "Enter a valid email address.");
+    isValid = false;
+  }
+
+  // Validate service selection
+  if (serviceInput.value === "") {
+    showError(serviceInput, "Select a service.");
+    isValid = false;
+  }
+
+  // Validate message
+  if (messageInput.value.trim().length < 10) {
+    showError(messageInput, "Enter at least 10 characters.");
+    isValid = false;
+  }
+
+  return isValid;
+}
+
+// Handle form submission
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  formStatus.textContent = "";
+
+  if (validateForm()) {
+    contactForm.reset();
+
+    formStatus.textContent =
+      "Thank you for your message! We'll get back to you soon.";
+  }
+});

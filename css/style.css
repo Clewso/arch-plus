@@ -573,6 +573,27 @@ textarea {
 #form-status {
   color: var(--accent);
 }
+#contact-form .invalid {
+  border-color: #dc2626;
+}
+
+#contact-form .invalid:focus {
+  outline-color: #dc2626;
+}
+
+#name-error,
+#email-error,
+#service-error,
+#message-error {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+#form-status {
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+}
 
 /* ========================================
    13. FOOTER

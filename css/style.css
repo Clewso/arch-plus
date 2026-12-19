@@ -352,8 +352,10 @@ dialog {
 
 #project-modal {
   width: min(1100px, 90vw);
-  max-height: 85vh;
+  height: 85dvh;
+  max-height: 85dvh;
   padding: 0;
+  overflow: hidden;
 
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
@@ -374,11 +376,17 @@ dialog {
 
 .modal-inner {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
   padding: 24px;
+  gap: 12px;
 }
 
 .modal-content {
-  padding: 28px;
+  flex-shrink: 0;
+  padding: 12px 0;
 }
 
 .modal-inner img {
@@ -423,12 +431,16 @@ dialog {
   justify-content: center;
   overflow: hidden;
   border-radius: 12px;
+  flex: 1;
+  min-height: 0;
 }
 
 .modal-slider img {
   width: 100%;
   height: clamp(220px, 55vh, 550px);
   object-fit: contain;
+  display: block;
+  height: 100%;
 }
 
 .slider-button {
@@ -475,6 +487,8 @@ dialog {
   text-align: center;
   padding: 12px;
   font-size: 14px;
+  flex-shrink: 0;
+  margin: 0;
 }
 
 /* ========================================
@@ -666,5 +680,27 @@ footer {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #project-modal {
+    width: 95vw;
+    height: 90dvh;
+    max-height: 90dvh;
+  }
+
+  .modal-inner {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .modal-content {
+    padding: 8px 0;
+    font-size: 14px;
+  }
+
+  .modal-content h2 {
+    font-size: 22px;
   }
 }

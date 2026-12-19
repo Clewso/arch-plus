@@ -37,4 +37,30 @@ function renderProjects() {
 
 renderProjects();
 
+// Select filter buttons and project cards
+const filterButtons = document.querySelectorAll("[data-filter]");
+const projectCards = document.querySelectorAll(".project-card");
 
+// Function to filter projects based on the selected category
+function filterProjects(category) {
+  projectCards.forEach((card) => {
+    const matches =
+      category === "all" ||
+      card.dataset.category === category;
+
+    card.hidden = !matches;
+  });
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+
+    filterButtons.forEach((btn) => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    filterProjects(button.dataset.filter);
+  });
+});

@@ -103,3 +103,57 @@ projectButtons.forEach((button) => {
 modalClose.addEventListener("click", () => {
   projectModal.close();
 });
+
+// Image navigation elements
+const prevImage = document.querySelector("#prev-image");
+const nextImage = document.querySelector("#next-image");
+const imageCounter = document.querySelector("#image-counter");
+
+// Variables to keep track of the current project and image index
+let currentProject = null;
+let currentImageIndex = 0;
+
+// Function to update the modal image and counter
+function updateSlide() {
+  modalImage.src = currentProject.images[currentImageIndex];
+  modalImage.alt = currentProject.name;
+
+  imageCounter.textContent =
+    `${currentImageIndex + 1} / ${currentProject.images.length}`;
+}
+
+// Event listeners for image navigation buttons
+function openProjectModal(project) {
+  currentProject = project;
+  currentImageIndex = 0;
+
+  modalTitle.textContent = project.name;
+  modalCategory.textContent = project.location;
+  modalDescription.textContent = project.description;
+
+  updateSlide();
+
+  projectModal.showModal();
+}
+
+// Previous image button click event
+nextImage.addEventListener("click", () => {
+  currentImageIndex++;
+
+  if (currentImageIndex >= currentProject.images.length) {
+    currentImageIndex = 0;
+  }
+
+  updateSlide();
+});
+
+// Next image button click event
+prevImage.addEventListener("click", () => {
+  currentImageIndex--;
+
+  if (currentImageIndex < 0) {
+    currentImageIndex = currentProject.images.length - 1;
+  }
+
+  updateSlide();
+});
